@@ -1710,7 +1710,13 @@
     function updatePresetUrl(index) {
       const slug = PRESETS[index].slug;
       const pathname = '/' + slug;
-      history.replaceState(null, '', pathname);
+      // LIF-1211: carry every `internal` value over verbatim so a reload or copied link keeps the visit's
+      // internal/<tag>/ (or internal/invalid/) classification. Nothing else is carried, and a public
+      // visit (no `internal` key) still writes the bare pathname.
+      const keep = new URLSearchParams();
+      new URLSearchParams(window.location.search).getAll('internal').forEach((v) => keep.append('internal', v));
+      const query = keep.toString();
+      history.replaceState(null, '', query ? pathname + '?' + query : pathname);
     }
 
     // ─── Select preset ────────────────────────────────────────
