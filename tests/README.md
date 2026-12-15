@@ -31,3 +31,7 @@ Production needs that one-line `try_files` change (or equivalent) for any distin
 document; see its header comment. `tests/fixtures/home-at-base-94e83ed.html` is the homepage at
 `main@94e83ed` (sha256 `ec2125e4…8e5c`, the live baseline); the layout and "homepage unchanged" rows
 compare against it.
+
+## LIF-1211: the internal tag survives the page's own URL rewrites
+
+`tests/internal-tag.url-rewrite.test.mjs` pins that a visit loaded with a valid `?internal=<tag>` is still internal after the page rewrites its own address (preset switch, volume change): the rewritten URL, a reload and a copied link (a fresh browser context opened on that URL) all send every hit under `internal/<tag>/`. A malformed or repeated tag stays `internal/invalid/` (neither promoted nor dropped), a public visit gets byte-identical `history.replaceState` URLs, nothing is stored (no cookie, localStorage or sessionStorage), and every row runs against both `index.html` and `brown-noise.html`. Takes about 3 minutes.
